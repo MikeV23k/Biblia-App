@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://biblica.click/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://biblica.click/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://biblica.click/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblica.click/" />
+  </url>
+  <url>
+    <loc>https://biblica.click/en/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://biblica.click/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://biblica.click/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://biblica.click/" />
+  </url>
+</urlset>

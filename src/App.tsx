@@ -121,10 +121,29 @@ export default function App() {
   const lang = transMeta.language;
   const t = tStrings(lang);
 
-  // Sync HTML lang attribute and page title with active Bible language
+  // Sync HTML lang attribute, title, and social meta tags with active Bible language
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = t.appTitle;
+    const pageTitle =
+      lang === 'en'
+        ? 'Bible · Free Reading & Study in English & Spanish'
+        : 'Biblia · Lectura y estudio gratis en español e inglés';
+    const pageDescription =
+      lang === 'en'
+        ? 'Read the Bible free with no ads or trackers. Open English and Spanish translations, verse comparison, audio, plans, atlas, and offline notes.'
+        : 'Lee la Biblia gratis, sin anuncios ni rastreadores. Traducciones en español e inglés, comparador, audio, planes, atlas y notas sin internet.';
+    document.title = pageTitle;
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    setMeta('meta[name="description"]', pageDescription);
+    setMeta('meta[property="og:title"]', pageTitle);
+    setMeta('meta[property="og:description"]', pageDescription);
+    setMeta('meta[name="twitter:title"]', pageTitle);
+    setMeta('meta[name="twitter:description"]', pageDescription);
+    setMeta('meta[property="og:locale"]', lang === 'en' ? 'en_US' : 'es_ES');
+    setMeta('meta[property="og:locale:alternate"]', lang === 'en' ? 'es_ES' : 'en_US');
   }, [lang, t.appTitle]);
 
   const refreshPacks = useCallback(async () => {

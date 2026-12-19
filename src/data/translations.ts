@@ -46,9 +46,60 @@ export function getTranslationLicenseLabel(t: TranslationMeta, lang: 'es' | 'en'
   return lang === 'en' ? LIC_EN[t.licenseLabel] || t.licenseLabel : t.licenseLabel;
 }
 
-export const DEFAULT_TRANSLATION_ID = 'spa_onbv';
-export const DEFAULT_COMPARE_ID = 'spa_r09';
+export const DEFAULT_TRANSLATION_BY_LANG: Record<'es' | 'en', string> = {
+  es: 'spa_onbv',
+  en: 'BSB',
+};
+
+export const DEFAULT_COMPARE_BY_LANG: Record<'es' | 'en', string> = {
+  es: 'spa_r09',
+  en: 'eng_kjv',
+};
+
+export const DEFAULT_TRANSLATION_ID = DEFAULT_TRANSLATION_BY_LANG.es;
+export const DEFAULT_COMPARE_ID = DEFAULT_COMPARE_BY_LANG.es;
 
 export function getTranslationMeta(id: string): TranslationMeta {
   return TRANSLATION_MAP[id] || TRANSLATIONS[0];
+}
+
+export function getExplicitUrlLanguage(): 'es' | 'en' | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang')?.toLowerCase();
+    if (paramLang) {
+      if (paramLang === 'es' || paramLang.startsWith('es-')) return 'es';
+      if (paramLang === 'en' || paramLang.startsWith('en-')) return 'en';
+    }
+
+    const path = window.location.pathname.toLowerCase();
+    if (path === '/en' || path.startsWith('/en/')) return 'en';
+    if (path === '/es' || path.startsWith('/es/')) return 'es';
+  } catch {
+    // Ignore malformed URL errors
+  }
+  return null;
+}
+
+export function detectPreferredLanguage(): 'es' | 'en' {
+  const urlLang = getExplicitUrlLanguage();
+  if (urlLang) return urlLang;
+
+  if (typeof navigator !== 'undefined') {
+    const candidates =
+      Array.isArray(navigator.languages) && navigator.languages.length > 0
+        ? navigator.languages
+        : navigator.language
+          ? [navigator.language]
+          : [];
+
+    for (const raw of candidates) {
+      const code = raw.toLowerCase();
+      if (code.startsWith('en')) return 'en';
+      if (code.startsWith('es')) return 'es';
+    }
+  }
+
+  return 'es';
 }

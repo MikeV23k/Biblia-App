@@ -322,7 +322,7 @@ export function maybeSendBrowserNotification(
   try {
     const n = new Notification(blessing.title, {
       body: `${blessing.message} (${blessing.refLabel})`,
-      icon: `${import.meta.env.BASE_URL}pwa-192x192.png`,
+      icon: './pwa-192x192.png',
       tag: 'biblia-gentle-reminder',
     });
     n.onclick = () => {
