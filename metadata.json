@@ -1,0 +1,6 @@
+{
+  "name": "Biblia · Lectura y estudio",
+  "description": "Biblia gratuita, sin anuncios ni rastreadores. Lee múltiples traducciones abiertas en español e inglés, compara versículos, estudia en contexto, escucha en audio y guarda tus notas sin internet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

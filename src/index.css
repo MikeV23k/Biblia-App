@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7f7;
+  --sf: #ffffff;
+  --sf2: #eef1f2;
+  --ink: #162225;
+  --ink-soft: #2e3f43;
+  --mu: #59696d;
+  --ac: #1a535c;
+  --ac-hover: #134047;
+  --ac-soft: rgba(26, 83, 92, 0.08);
+  --on: #ffffff;
+  --ln: #dce2e3;
+  --hl-1: rgba(235, 204, 88, 0.42);
+  --hl-2: rgba(110, 192, 134, 0.36);
+  --hl-3: rgba(108, 170, 224, 0.36);
+  --hl-4: rgba(224, 135, 162, 0.36);
+  --ok: #256f46;
+  --ok-soft: rgba(37, 111, 70, 0.12);
+  --err: #a63b36;
+  --err-soft: rgba(166, 59, 54, 0.12);
+  --ff-read: 'Literata', Georgia, serif;
+  --fs-read: 19px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='auto'] {
+    --bg: #0e1517;
+    --sf: #151e21;
+    --sf2: #1c282c;
+    --ink: #e5ebeb;
+    --ink-soft: #cdd7d7;
+    --mu: #8fa1a5;
+    --ac: #7bc4ca;
+    --ac-hover: #96d3d8;
+    --ac-soft: rgba(123, 196, 202, 0.12);
+    --on: #0e1517;
+    --ln: #243338;
+    --hl-1: rgba(235, 204, 88, 0.28);
+    --hl-2: rgba(110, 192, 134, 0.26);
+    --hl-3: rgba(108, 170, 224, 0.28);
+    --hl-4: rgba(224, 135, 162, 0.28);
+    --ok: #5bc287;
+    --ok-soft: rgba(91, 194, 135, 0.16);
+    --err: #eb7e79;
+    --err-soft: rgba(235, 126, 121, 0.16);
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1517;
+  --sf: #151e21;
+  --sf2: #1c282c;
+  --ink: #e5ebeb;
+  --ink-soft: #cdd7d7;
+  --mu: #8fa1a5;
+  --ac: #7bc4ca;
+  --ac-hover: #96d3d8;
+  --ac-soft: rgba(123, 196, 202, 0.12);
+  --on: #0e1517;
+  --ln: #243338;
+  --hl-1: rgba(235, 204, 88, 0.28);
+  --hl-2: rgba(110, 192, 134, 0.26);
+  --hl-3: rgba(108, 170, 224, 0.28);
+  --hl-4: rgba(224, 135, 162, 0.28);
+  --ok: #5bc287;
+  --ok-soft: rgba(91, 194, 135, 0.16);
+  --err: #eb7e79;
+  --err-soft: rgba(235, 126, 121, 0.16);
+}
+
+:root[data-theme='sepia'] {
+  --bg: #efe6d5;
+  --sf: #f8f2e6;
+  --sf2: #e5d9c3;
+  --ink: #322619;
+  --ink-soft: #4a3a28;
+  --mu: #6f5d47;
+  --ac: #75461e;
+  --ac-hover: #5c3515;
+  --ac-soft: rgba(117, 70, 30, 0.09);
+  --on: #ffffff;
+  --ln: #d6c8ae;
+  --hl-1: rgba(235, 204, 88, 0.45);
+  --hl-2: rgba(110, 192, 134, 0.36);
+  --hl-3: rgba(108, 170, 224, 0.36);
+  --hl-4: rgba(224, 135, 162, 0.36);
+  --ok: #2c6a3e;
+  --ok-soft: rgba(44, 106, 62, 0.12);
+  --err: #9c3832;
+  --err-soft: rgba(156, 56, 50, 0.12);
+}
+
+:root[data-theme='navy'] {
+  --bg: #0a1222;
+  --sf: #111d34;
+  --sf2: #182744;
+  --ink: #dee7f6;
+  --ink-soft: #c2cfe5;
+  --mu: #8a9dbe;
+  --ac: #7fb2ff;
+  --ac-hover: #9ec5ff;
+  --ac-soft: rgba(127, 178, 255, 0.14);
+  --on: #0a1222;
+  --ln: #223250;
+  --hl-1: rgba(235, 204, 88, 0.28);
+  --hl-2: rgba(110, 192, 134, 0.26);
+  --hl-3: rgba(108, 170, 224, 0.28);
+  --hl-4: rgba(224, 135, 162, 0.28);
+  --ok: #64ca8e;
+  --ok-soft: rgba(100, 202, 142, 0.16);
+  --err: #f0847f;
+  --err-soft: rgba(240, 132, 127, 0.16);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--ac-soft);
+    color: var(--ink);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+  }
+}
+
+.font-reading {
+  font-family: var(--ff-read);
+  font-size: var(--fs-read);
+  line-height: 1.8;
+}
+
+.font-serif-title {
+  font-family: 'Literata', Georgia, serif;
+}
+
+.verse-hl-1 { background-color: var(--hl-1); }
+.verse-hl-2 { background-color: var(--hl-2); }
+.verse-hl-3 { background-color: var(--hl-3); }
+.verse-hl-4 { background-color: var(--hl-4); }
+
+.reading-dropcap::first-letter {
+  font-family: var(--ff-read);
+  font-size: 3.1em;
+  line-height: 0.82;
+  font-weight: 600;
+  float: left;
+  margin-right: 0.14em;
+  margin-top: 0.08em;
+  color: var(--ac);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
