@@ -76,6 +76,13 @@ export default defineConfig(() => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,woff,woff2}'],
           globIgnores: ['**/og-image.jpg'],
+          navigateFallbackDenylist: [
+            /\/robots\.txt$/i,
+            /\/sitemap\.xml$/i,
+            /\/og-image\.jpg$/i,
+            /\/en(\/|$)/i,
+            /\/[^/]+\.(txt|xml|ico|png|jpg|jpeg|svg|webmanifest)$/i,
+          ],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
