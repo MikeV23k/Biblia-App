@@ -1,6 +1,29 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <script>
+      // La web se mudó a biblica.click. Quien aún la abra desde la dirección vieja (o desde una copia guardada
+      // por el service worker, que GitHub no puede redirigir) pasa al dominio nuevo automáticamente, llevándose
+      // sus datos (notas, subrayados, favoritos...) en la parte de la dirección que va después del "#":
+      // esa parte nunca se envía a ningún servidor.
+      if (location.hostname === 'mikev23k.github.io') {
+        var target = 'https://biblica.click' + location.pathname.replace(/^\/Biblia/i, '') + location.search;
+        try {
+          var bag = {};
+          ['biblia_studio_v2', 'bib1'].forEach(function (k) {
+            var v = localStorage.getItem(k);
+            if (v) bag[k] = v;
+          });
+          if (Object.keys(bag).length) {
+            var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(bag))))
+              .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            // Si es demasiado grande para una dirección, se redirige sin datos (queda la copia de seguridad manual).
+            if (b64.length < 1500000) target += '#migrate=' + b64;
+          }
+        } catch (e) {}
+        location.replace(target);
+      }
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Biblia · Lectura y estudio</title>
